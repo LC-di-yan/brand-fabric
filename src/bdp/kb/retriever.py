@@ -121,7 +121,7 @@ def search(
     query_sparse = SparseEncoder.encode(query)
 
     candidates: dict[str, SearchHit] = {}
-    per_type_hits: dict[str, int] = {}
+    per_type_hits: dict[str, int] = {kt: 0 for kt in kb_types}
     # 关键：先把各知识域的召回结果**按分数汇总**，再全局排一次名。
     # 如果按知识域顺序直接拼接排名列表，排在后面的知识域（如 policy）会被
     # 系统性低估 —— 即使它在该域内排第 1，拼到全局也可能掉到 20 名开外，
@@ -138,7 +138,6 @@ def search(
             for cid, score in store.sparse_search(kt, query_sparse, tenant_id, recall_limit):
                 sparse_scores[cid] = max(sparse_scores.get(cid, float("-inf")), score)
                 candidates.setdefault(cid, SearchHit(cid, tenant_id, kt, "", 0, "", score, "sparse"))
-        per_type_hits[kt] = len(candidates)
 
     dense_ranking = [cid for cid, _ in sorted(dense_scores.items(), key=lambda kv: -kv[1])]
     sparse_ranking = [cid for cid, _ in sorted(sparse_scores.items(), key=lambda kv: -kv[1])]
@@ -167,6 +166,10 @@ def search(
             candidates[cid].doc_id = hit.doc_id
             candidates[cid].chunk_ix = hit.chunk_ix
             candidates[cid].kb_type = hit.kb_type
+
+    # 分域命中数按回表后的真实知识域归类；各域计数之和必须等于候选总数
+    for hit in candidates.values():
+        per_type_hits[hit.kb_type] = per_type_hits.get(hit.kb_type, 0) + 1
 
     # ---- 重排 ----
     max_rrf = max(fused.values()) if fused else 1.0

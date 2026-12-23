@@ -173,3 +173,20 @@ def test_search_modes_are_consistent(store):
     # 混合检索应同时具备 RRF 分数与词面分数
     assert hybrid["results"][0]["rrf_score"] > 0
     assert hybrid["results"][0]["lexical_score"] > 0
+
+
+def test_search_per_type_counts_partition_candidates(store):
+    """回归：per_kb_type 必须按知识域统计命中数，各域计数之和等于候选总数。
+
+    历史实现把累计候选数写进每个域，多域检索时每个域的命中数都等于总数，
+    与真实分域召回不符；这里用"分域计数可加和到候选总数"锁定正确口径。
+    """
+    emb = HashEmbedder(dim=256)
+    res = search(None, query="退货政策", tenant_id="T001", top_k=5,
+                 store=store, embedder=emb)
+    per = res["per_kb_type"]
+    assert sum(per.values()) == res["candidates"]
+    # 语料只有 cs_faq 域，其余域命中数应为 0
+    assert per["cs_faq"] == res["candidates"]
+    for kt in ("product", "policy", "sop"):
+        assert per[kt] == 0
