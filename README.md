@@ -3,7 +3,7 @@
 [![CI](https://github.com/LC-di-yan/brand-fabric/actions/workflows/ci.yml/badge.svg)](https://github.com/LC-di-yan/brand-fabric/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Tests](https://img.shields.io/badge/tests-128%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-152%20passing-brightgreen)
 
 一个面向**多品牌电商代运营（TP）**场景的多租户数据中台：把多平台订单、退款、客服会话
 统一到一套分层数仓与指标体系，以 API 与看板对外服务，并保证品牌之间**数据严格隔离**。
@@ -114,7 +114,7 @@ python -m bdp.cli all
 ### 运行测试与检查
 
 ```bash
-pytest -q                         # 128 项测试（含租户越权矩阵与故障注入）
+pytest -q                         # 152 项测试（含租户越权矩阵与故障注入）
 ruff check src tests migrations   # lint
 python -m bdp.cli eval --top-k 5  # 检索消融评测
 ```
@@ -166,7 +166,7 @@ python -m bdp.cli agent ask "退款率怎么样" --tenant-id T001
 | 数据质量捕获 | 注入的空值/负值/超额退款全部命中，整体通过率 99.94% |
 | 混合检索 Recall@5 | **0.800**（纯稠密 0.760），P95 延迟 5.29ms（200 条自建评测集） |
 | 租户隔离 | 品牌越权 403 + 审计留痕；`ops` 未指定租户 403；改密后旧 token 401 |
-| 自动化测试 | **128 项全部通过**（CI 双 Python 版本强制） |
+| 自动化测试 | **152 项全部通过**（CI 双 Python 版本强制） |
 
 ## 七、目录结构
 
@@ -188,7 +188,7 @@ brand-fabric/
 │   ├── api/                      # FastAPI + 统一错误/请求 ID/指标中间件 + 前端静态资源
 │   │   └── static/js/views/      # 8 个前端视图（原生 ES Modules，零构建链）
 │   └── agents/                   # 多 agent 编排内核 + 6 个确定性/问答 agent
-└── tests/                        # 128 项测试
+└── tests/                        # 152 项测试
 ```
 
 ## 八、工程取舍
