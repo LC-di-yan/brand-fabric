@@ -178,7 +178,7 @@ brand-fabric/
 ├── .github/workflows/ci.yml      # CI：ruff + pytest（3.11/3.12）+ 迁移冒烟
 ├── src/bdp/
 │   ├── config.py                 # 配置（BDP_ 前缀环境变量，含 CORS 白名单）
-│   ├── db.py / models.py         # SQLAlchemy 会话（双后端）/ 26 张表
+│   ├── db.py / models.py         # SQLAlchemy 会话（双后端）/ 27 张业务表
 │   ├── bootstrap.py              # 启动自检 + full 模式安全启动闸门
 │   ├── security/                 # 口令、JWT、限流、验证码、审计
 │   ├── mock/                     # 模拟数据生成（含脏数据注入）

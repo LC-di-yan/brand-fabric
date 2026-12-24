@@ -1,4 +1,4 @@
-"""baseline: 全部 26 张表的初始基线
+"""baseline: 全部 27 张业务表的初始基线（不含 alembic_version）
 
 Revision ID: 0001_baseline
 Revisen:
