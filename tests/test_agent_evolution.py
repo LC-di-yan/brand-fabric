@@ -74,6 +74,18 @@ def test_planner_unknown_template_rejected():
         _taskdefs_for("delete_all_data", None)
 
 
+def test_registry_lists_all_builtin_agents():
+    """注册表名单是 README 与 `/v1/agent/capabilities` 对外口径的契约。
+
+    新增内置 agent 或漏注册时，本用例必须与 README 清单一并更新。
+    """
+    from bdp.agents import registry
+
+    registry.ensure_loaded()
+    names = sorted(spec.name for spec in registry.all_specs())
+    assert names == ["ingest", "insight", "kb", "metrics", "pipeline", "quality", "verifier"]
+
+
 # ---------------------------------------------------------------------------
 # P2 Verifier：只读守卫 + 复核逻辑
 # ---------------------------------------------------------------------------

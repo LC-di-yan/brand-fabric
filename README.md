@@ -187,7 +187,7 @@ brand-fabric/
 │   ├── kb/                       # 切片 / 向量化 / 双后端存储 / 混合检索 / 评测
 │   ├── api/                      # FastAPI + 统一错误/请求 ID/指标中间件 + 前端静态资源
 │   │   └── static/js/views/      # 8 个前端视图（原生 ES Modules，零构建链）
-│   └── agents/                   # 多 agent 编排内核 + 6 个确定性/问答 agent
+│   └── agents/                   # 多 agent 编排内核 + 7 个确定性/问答 agent
 └── tests/                        # 152 项测试
 ```
 
