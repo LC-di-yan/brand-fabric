@@ -5,8 +5,7 @@
 
 用法：
 - 应用启动时自动执行（FastAPI startup 事件），把结果打到日志
-- `GET /v1/admin/selfcheck` 随时可查
-- `python -m bdp.cli doctor` 命令行预检（部署前手动跑一次）
+- `GET /v1/admin/selfcheck` 随时可查（部署前可手动调用，查看组件级自检结果与修复指引）
 """
 
 from __future__ import annotations
