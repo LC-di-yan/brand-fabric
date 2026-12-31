@@ -151,7 +151,7 @@ curl -s http://127.0.0.1:8000/v1/admin/lineage -H "Authorization: Bearer $ADMIN_
 **Agent 编排（CLI 全链路 / 业务问答）**
 
 ```bash
-python -m bdp.cli agent run --dag nightly --drop   # 多 agent 全链路（12 任务）
+python -m bdp.cli agent run --dag nightly --drop   # 多 agent 全链路（8 个 DAG 任务，指标按租户 fan-out）
 python -m bdp.cli agent status                     # 观察运行与任务状态
 python -m bdp.cli agent ask "退款率怎么样" --tenant-id T001
 ```
