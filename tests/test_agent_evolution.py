@@ -149,6 +149,8 @@ def test_verifier_detects_negative_and_ghost_caliber(seeded):
 # ---------------------------------------------------------------------------
 
 def test_lease_claim_respects_pending_and_deps(seeded):
+    import datetime as dt
+
     from bdp.agents.state import StateStore
     from bdp.worker import claim_leased_tasks, reap_leased_tasks
 
@@ -166,8 +168,8 @@ def test_lease_claim_respects_pending_and_deps(seeded):
     assert task.status == "running"
     assert task.lease_expires_at is not None
 
-    # 模拟 worker 失联：租约过期 → 回收回 pending
-    reap_leased_tasks(store, __import__("datetime").datetime.max.replace(year=2026))
+    # 模拟 worker 失联：租约过期 → 回收回 pending（回收时点取相对远未来，避免硬编码年份跨年失效）
+    reap_leased_tasks(store, dt.datetime.now() + dt.timedelta(days=3650))
     task2 = store.get_task(task.task_id)
     assert task2.status == "pending"
     assert task2.worker_id == ""
